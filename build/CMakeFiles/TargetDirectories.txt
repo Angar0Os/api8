@@ -1,0 +1,3 @@
+/home/angaros/CLionProjects/api8-demo/build/CMakeFiles/rebuild_cache.dir
+/home/angaros/CLionProjects/api8-demo/build/CMakeFiles/edit_cache.dir
+/home/angaros/CLionProjects/api8-demo/build/CMakeFiles/api8_demo.dir

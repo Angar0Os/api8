@@ -1,0 +1,1 @@
+/usr/bin/c++     CMakeFiles/api8_demo.dir/main.cpp.o  -o bin/api8_demo  -lglfw /usr/lib/x86_64-linux-gnu/libGLX.so /usr/lib/x86_64-linux-gnu/libOpenGL.so 

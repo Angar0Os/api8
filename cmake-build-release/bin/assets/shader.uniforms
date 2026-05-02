@@ -1,0 +1,18 @@
+# config
+tempo:130
+rpb:8
+
+# uniforms
+
+useDebugColor type:bool interp:linear
+  row:1 value:1 interp:linear
+
+debugColor type:vec3 interp:linear
+  row:1 value:0.985294 0.280133 0.280133 interp:linear
+
+alpha type:float interp:linear
+  row:2 value:1.000000 interp:linear
+  row:16 value:1.000000 interp:linear
+  row:48 value:1.000000 interp:linear
+  row:64 value:0.000000 interp:linear
+
