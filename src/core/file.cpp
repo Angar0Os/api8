@@ -59,5 +59,7 @@ void core::File::Update(graphics::Renderer& renderer, const Window& window, floa
         }
     }
 
-    glProgramUniform1f(renderer.m_shader, 1, time);
+    glProgramUniform1f(renderer.m_shader,
+    glGetUniformLocation(renderer.m_shader, "iTime"),
+    time);
 }

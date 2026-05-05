@@ -1,0 +1,72 @@
+# config
+tempo:127
+rpb:8
+
+# uniforms
+
+texSize type:vec2 interp:linear
+  row:0 value:0.000000 0.000000 interp:linear
+
+tex0 type:int interp:linear
+  row:0 value:0 interp:linear
+
+iTime type:float interp:linear
+  row:0 value:0.000000 interp:linear
+  row:1230 value:1230.000000 interp:linear
+
+glitchIntensity type:float interp:linear
+  row:0 value:0.000000 interp:linear
+  row:61 value:0.000000 interp:linear
+  row:62 value:0.100000 interp:linear
+  row:114 value:0.100000 interp:linear
+  row:115 value:0.300000 interp:linear
+
+resolution type:vec2 interp:linear
+  row:0 value:0.000000 0.000000 interp:linear
+
+glitchRgbForce type:float interp:linear
+  row:0 value:0.000000 interp:linear
+  row:61 value:0.000000 interp:linear
+  row:62 value:1.000000 interp:linear
+  row:114 value:1.000000 interp:linear
+  row:115 value:10.000000 interp:linear
+
+glitchBlocSize type:int interp:linear
+  row:0 value:0 interp:linear
+  row:61 value:0 interp:linear
+  row:62 value:500 interp:linear
+  row:114 value:500 interp:linear
+  row:115 value:1000 interp:linear
+
+glitchBands type:float interp:linear
+  row:0 value:0.000000 interp:linear
+  row:61 value:0.000000 interp:linear
+  row:62 value:20.000000 interp:linear
+  row:114 value:20.000000 interp:linear
+  row:115 value:50.000000 interp:linear
+
+sceneBlend type:float interp:linear
+  row:0 value:0.000000 interp:linear
+  row:170 value:0.000000 interp:linear
+  row:200 value:1.000000 interp:linear
+
+outputColor type:vec3 interp:linear
+  row:0 value:0.000000 0.000000 0.000000 interp:linear
+  row:62 value:1.000000 1.000000 1.000000 interp:linear
+  row:115 value:1.000000 1.000000 1.000000 interp:linear
+
+glitchAmplitude type:float interp:linear
+  row:0 value:0.000000 interp:linear
+  row:61 value:0.000000 interp:linear
+  row:62 value:0.300000 interp:linear
+  row:114 value:0.300000 interp:linear
+  row:115 value:100.000000 interp:linear
+
+useTex0 type:bool interp:linear
+  row:0 value:1 interp:linear
+  row:115 value:1 interp:linear
+
+bw type:float interp:linear
+  row:0 value:0.000000 interp:linear
+  row:61 value:1.000000 interp:linear
+

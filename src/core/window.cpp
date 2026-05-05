@@ -52,7 +52,9 @@ Window::Window(const WindowDescriptor& descriptor)
 
     glfwSetWindowSizeCallback(m_window, [](GLFWwindow* window, int w, int h) {
         glViewport(0, 0, w, h);
-        });
+        auto* self = reinterpret_cast<Window*>(glfwGetWindowUserPointer(window));
+        self->m_windowSize = { w, h };
+    });
 
     glfwSetKeyCallback(m_window, s_KeyCallback);
 }
@@ -94,10 +96,9 @@ void Window::FullScreenMode(GLFWwindow* window)
         glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
 
         int w, h;
-
         glfwGetWindowSize(window, &w, &h);
 
         m_windowSize.height = h;
-        m_windowSize.width = w;
+        m_windowSize.width  = w;
     }
 }

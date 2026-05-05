@@ -38,18 +38,22 @@ int main()
     File            fileWatcher(vs->path, fs->path);
 
     registry.Introspect(renderer.m_shader);
-    UniformSerializer::Load(registry, ASSETS_PATH "shader.uniforms");
+
+    Texture tex(ASSETS_PATH "frenchBloodIntro.png");
+
+    SoundTrack audio({ .tempo = 150.0f, .rowsPerBeat = 8.0 });
+    audio.Load(ASSETS_PATH "api8raw.wav");
+
+    demo::TrackConfig config{ .tempo = 150.0f, .rowsPerBeat = 8.0 };
+    UniformSerializer::Load(registry, ASSETS_PATH "shader.uniforms", &config);
+    audio.SetTempo(config.tempo);
+    audio.SetRowsPerBeat(config.rowsPerBeat);
 
     fileWatcher.OnReload([&](uint32_t newShader)
     {
-        renderer.SetShader(newShader, window);
         registry.Introspect(newShader);
+        UniformSerializer::Load(registry, ASSETS_PATH "shader.uniforms");
     });
-
-    Texture tex(ASSETS_PATH "test.png");
-
-    SoundTrack audio({ .tempo = 150.0f, .rowsPerBeat = 8.0 });
-    audio.Load(ASSETS_PATH "test.wav");
 
 #ifndef DEMO_RELEASE
     editor::Editor    editor(window.GetHandle());
@@ -67,9 +71,20 @@ int main()
         const double row = audio.GetRow();
 #endif
 
+        const auto winSize = window.GetWindowSize();
+
+        glUseProgram(renderer.m_shader);
         tex.Bind(0);
         glUniform1i(glGetUniformLocation(renderer.m_shader, "tex0"),    0);
         glUniform1i(glGetUniformLocation(renderer.m_shader, "useTex0"), 1);
+        glUniform2f(glGetUniformLocation(renderer.m_shader, "resolution"),
+                    static_cast<float>(winSize.width),
+                    static_cast<float>(winSize.height));
+        glUniform2f(glGetUniformLocation(renderer.m_shader, "texSize"),
+                    static_cast<float>(tex.GetWidth()),
+                    static_cast<float>(tex.GetHeight()));
+        glUniform1f(glGetUniformLocation(renderer.m_shader, "iTime"),
+                    static_cast<float>(audio.GetTime()));
 
         registry.Bind(renderer.m_shader, row);
         renderer.Render();
